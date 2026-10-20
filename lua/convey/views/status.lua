@@ -305,7 +305,12 @@ end
 local function apply_highlights(bufnr, highlights)
   vim.api.nvim_buf_clear_namespace(bufnr, ns, 0, -1)
   for _, hl in ipairs(highlights) do
-    pcall(vim.api.nvim_buf_add_highlight, bufnr, ns, hl[1], hl[2], hl[3], hl[4])
+    pcall(vim.api.nvim_buf_set_extmark, bufnr, ns, hl[2], hl[3], {
+      hl_group = hl[1],
+      end_row = hl[4] < 0 and hl[2] + 1 or hl[2],
+      end_col = hl[4] < 0 and 0 or hl[4],
+      strict = false,
+    })
   end
 end
 
