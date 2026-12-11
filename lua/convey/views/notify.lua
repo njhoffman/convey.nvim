@@ -216,9 +216,13 @@ M.load = function(provider_name, positions, curr_idx, opts)
 end
 
 M.close = function()
-  local notify_ok, notify = pcall(require, "notify")
-  if notify_ok and type(state.notify_wid) == "number" then
-    vim.api.nvim_win_close(state.notify_wid, true)
+  local wid = state.notify_wid
+  if type(wid) ~= "number" then
+    return
+  end
+  state.notify_wid = nil
+  if vim.api.nvim_win_is_valid(wid) then
+    vim.api.nvim_win_close(wid, true)
   end
 end
 
