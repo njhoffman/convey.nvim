@@ -452,7 +452,7 @@ M.open = function()
   apply_highlights(buf, highlights)
 
   -- Keymaps
-  local map = require("mapper").map
+  local map = require("convey.utils").map
   local keymap_opts = { buffer = buf, nowait = true }
   map("n", "q", close, keymap_opts)
   map("n", "<Esc>", close, keymap_opts)

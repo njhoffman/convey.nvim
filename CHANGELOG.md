@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-11
+
+### Fixed
+
+- Convey works without a `mapper` module; its keys are then set with `vim.keymap.set`.
+
 ## [0.3.1] - 2026-12-11
 
 ### Fixed

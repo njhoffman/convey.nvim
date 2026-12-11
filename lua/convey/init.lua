@@ -61,7 +61,7 @@ local register_commands = function()
 end
 
 local register_keymaps = function()
-  local map = require("mapper").map
+  local map = require("convey.utils").map
   local cfg = config.get()
   for provider_name, provider_config in pairs(cfg.providers) do
     local globals = (provider_config.keymaps or {}).global or {}

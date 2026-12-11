@@ -2413,4 +2413,29 @@ describe("Convey", function()
       status.close()
     end)
   end)
+
+  describe("utils.map", function()
+    local utils = require("convey.utils")
+
+    after_each(function()
+      package.preload["mapper"], package.loaded["mapper"] = nil, nil
+      pcall(vim.keymap.del, "n", "<F30>")
+    end)
+
+    it("works without a mapper module", function()
+      utils.map("n", "<F30>", ":echo<CR>", { desc = "x" })
+      assert.are.equal("x", vim.fn.maparg("<F30>", "n", false, true).desc)
+    end)
+
+    it("uses the mapper module when there is one", function()
+      local got
+      package.loaded["mapper"] = {
+        map = function(...)
+          got = { ... }
+        end,
+      }
+      utils.map("n", "<F30>", "x", { desc = "y" })
+      assert.are.same({ "n", "<F30>", "x", { desc = "y" } }, got)
+    end)
+  end)
 end)

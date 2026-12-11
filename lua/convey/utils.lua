@@ -235,4 +235,15 @@ M.build_highlight_table = function(rows, opts)
   return lines, highlights
 end
 
+--- Set a keymap, through the user's `mapper` module when there is one
+--- @param mode string
+--- @param lhs string
+--- @param rhs string|function
+--- @param opts table|nil
+M.map = function(mode, lhs, rhs, opts)
+  local ok, mapper = pcall(require, "mapper")
+  local set = ok and type(mapper) == "table" and mapper.map or vim.keymap.set
+  set(mode, lhs, rhs, opts)
+end
+
 return M
